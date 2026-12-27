@@ -72,11 +72,6 @@ pub const MESA_PATCHES: &[&str] = &[
     "trace-turnip-init.patch",
     // userland/metal/turnip-idle-bo-cache.patch: the idle trim of Turnip's BO cache, applied after the trace patch.
     "turnip-idle-bo-cache.patch",
-    // userland/metal/turnip-submit-split.patch (Droid-VM/UniXNU fb9fb47): a kernel submission ends only where a
-    // command buffer begins, after the idle one.
-    "turnip-submit-split.patch",
-    // userland/metal/turnip-clear-unused-sp-xs-bases.patch (Mesa 78fd465c, CHIP >= A8XX): clear unused SP_xS_BASEs.
-    "turnip-clear-unused-sp-xs-bases.patch",
     // userland/metal/turnip-a8xx-no-fs-tex-prefetch.patch (CHIP.A8XX): disable has_fs_tex_prefetch on a8xx_base (Adreno 830).
     "turnip-a8xx-no-fs-tex-prefetch.patch",
     // userland/metal/turnip-a8xx-bindless-invalidate.patch (CHIP >= A8XX): emit SP_{GFX,CS}_BINDLESS_INVALIDATE on descriptor bind / init / r3d.
@@ -175,8 +170,8 @@ pub fn stage_edit(root: &Path, hooks: &Path, jobs: &str, knows: bool, rt: bool) 
     let mut plugin_pairs: Vec<(&str, String, &str)> = vec![
         (
             "subprocess.run(['python3', ROOT / 'scripts/gen-turnip-replay.py'], check=True)\n",
-            String::new(),
-            "no TurnipReplay.h: it is recorded on a Mac's host simulation, and NativeAdrenoUserTest.h includes it only when it exists",
+            "subprocess.run(['python3', ROOT / 'scripts/gen-turnip-replay.py'], check=True)\n".into(),
+            "preserve Turnip replay generation for NativeAdreno hardware",
         ),
         (
             "staged_frontend.write_text(frontend)\n",
