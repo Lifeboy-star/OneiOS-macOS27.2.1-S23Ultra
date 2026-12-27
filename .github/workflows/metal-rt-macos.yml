@@ -34,10 +34,9 @@ jobs:
 
       - name: Install build dependencies
         env:
-            HOMEBREW_NO_AUTO_UPDATE: 1
-        run: |
-          brew update
-          brew install ninja glslang shaderc spirv-tools bison llvm pkg-config uv
+        HOMEBREW_NO_AUTO_UPDATE: 1
+        run: | 
+         brew install ninja glslang shaderc spirv-tools bison llvm pkg-config uv
           uv pip install --system meson mako pyyaml
 
       - name: Install Android NDK
